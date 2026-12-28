@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Neotoma.Api/Neotoma.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Neotoma.Tests/Neotoma.Tests.csproj" />
+  </Folder>
+</Solution>
