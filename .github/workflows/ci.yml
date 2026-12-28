@@ -32,4 +32,4 @@ jobs:
       - run: docker compose up -d --build
       - run: tests/smoke.sh
       - if: failure()
-        run: docker compose logs --no-color | tail -100
+        run: docker compose ps -a; docker compose logs --no-color api | tail -80

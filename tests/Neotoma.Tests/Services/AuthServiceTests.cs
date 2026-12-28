@@ -199,7 +199,7 @@ public class AuthServiceTests
 
         userManagerMock.Setup(x => x.FindByEmailAsync(It.IsAny<string>())).ReturnsAsync(testUser);
 
-        signInManagerMock.Setup(x => x.CheckPasswordSignInAsync(It.IsAny<IdentityUser>(), It.IsAny<string>(), false)).ReturnsAsync(SignInResult.Success);
+        signInManagerMock.Setup(x => x.CheckPasswordSignInAsync(It.IsAny<IdentityUser>(), It.IsAny<string>(), true)).ReturnsAsync(SignInResult.Success);
 
         userManagerMock.Setup(x => x.GetRolesAsync(It.IsAny<IdentityUser>())).ReturnsAsync(new List<string> { "User" });
 
@@ -222,7 +222,7 @@ public class AuthServiceTests
         response.Username.Should().Be("loginuser");
 
         userManagerMock.Verify(x => x.FindByEmailAsync(It.IsAny<string>()), Times.Once);
-        signInManagerMock.Verify(x => x.CheckPasswordSignInAsync(It.IsAny<IdentityUser>(), It.IsAny<string>(), false), Times.Once);
+        signInManagerMock.Verify(x => x.CheckPasswordSignInAsync(It.IsAny<IdentityUser>(), It.IsAny<string>(), true), Times.Once);
     }
 
     /// <summary>
@@ -252,7 +252,7 @@ public class AuthServiceTests
         response.Should().BeNull();
 
         userManagerMock.Verify(x => x.FindByEmailAsync(It.IsAny<string>()), Times.Once);
-        signInManagerMock.Verify(x => x.CheckPasswordSignInAsync(It.IsAny<IdentityUser>(), It.IsAny<string>(), false), Times.Never);
+        signInManagerMock.Verify(x => x.CheckPasswordSignInAsync(It.IsAny<IdentityUser>(), It.IsAny<string>(), true), Times.Never);
     }
 
     /// <summary>
@@ -275,7 +275,7 @@ public class AuthServiceTests
             .Setup(x => x.FindByEmailAsync(It.IsAny<string>()))
             .ReturnsAsync(testUser);
 
-        signInManagerMock.Setup(x => x.CheckPasswordSignInAsync(It.IsAny<IdentityUser>(), It.IsAny<string>(), false)).ReturnsAsync(SignInResult.Failed);
+        signInManagerMock.Setup(x => x.CheckPasswordSignInAsync(It.IsAny<IdentityUser>(), It.IsAny<string>(), true)).ReturnsAsync(SignInResult.Failed);
 
         var authService = new AuthService(userManagerMock.Object, signInManagerMock.Object, jwtSettings, logger);
 
@@ -293,6 +293,6 @@ public class AuthServiceTests
         response.Should().BeNull();
 
         userManagerMock.Verify(x => x.FindByEmailAsync(It.IsAny<string>()), Times.Once);
-        signInManagerMock.Verify(x => x.CheckPasswordSignInAsync(It.IsAny<IdentityUser>(), It.IsAny<string>(), false), Times.Once);
+        signInManagerMock.Verify(x => x.CheckPasswordSignInAsync(It.IsAny<IdentityUser>(), It.IsAny<string>(), true), Times.Once);
     }
 }
