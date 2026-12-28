@@ -31,6 +31,11 @@ public class Product
     /// </summary>
     [Required]
     public decimal Price { get; set; }
+
+    /// <summary>
+    /// Held for each unit while the customer has it. Price is what one day costs.
+    /// </summary>
+    public decimal DepositPerUnit { get; set; }
     
     /// <summary>
     /// Gets or sets the stock quantity of the product.

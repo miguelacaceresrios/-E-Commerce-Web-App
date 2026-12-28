@@ -109,7 +109,7 @@ public class ProductController(IProductService productService) : ControllerBase
     /// <returns>
     /// Returns an <see cref="IActionResult"/> with:
     /// - 404 NotFound if the product with the specified ID does not exist.
-    /// - 500 InternalServerError if an error occurs during product deletion.
+    /// - 409 Conflict if the product has rentals.
     /// - 204 NoContent upon successful deletion.
     /// </returns>
     [HttpDelete("{id}")]
@@ -122,7 +122,7 @@ public class ProductController(IProductService productService) : ControllerBase
             var product = await productService.GetProductByIdAsync(id);
             if (product is null) return NotFound(new { error = $"Product with ID {id} not found" });
 
-            return StatusCode(500, new { error = "An error occurred while deleting the product" });
+            return Conflict(new { error = "The product could not be deleted. It probably has rentals." });
         }
 
         return NoContent();

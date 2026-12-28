@@ -27,6 +27,11 @@ public class ProductDto
     /// Gets or sets the price of the product.
     /// </summary>
     public decimal Price { get; set; }
+
+    /// <summary>
+    /// Refundable amount held for each unit.
+    /// </summary>
+    public decimal DepositPerUnit { get; set; }
     
     /// <summary>
     /// Gets or sets the stock quantity of the product.
@@ -75,6 +80,12 @@ public class CreateProductDto
     public decimal Price { get; set; }
 
     /// <summary>
+    /// Refundable amount held for each unit.
+    /// </summary>
+    [Range(0, 1_000_000_000)]
+    public decimal DepositPerUnit { get; set; }
+
+    /// <summary>
     /// Gets or sets the stock quantity of the product.
     /// Must be zero or greater.
     /// </summary>
@@ -118,6 +129,12 @@ public class UpdateProductDto
     [Required]
     [Range(0.01, double.MaxValue)]
     public decimal Price { get; set; }
+
+    /// <summary>
+    /// Refundable amount held for each unit.
+    /// </summary>
+    [Range(0, 1_000_000_000)]
+    public decimal DepositPerUnit { get; set; }
 
     /// <summary>
     /// Gets or sets the stock quantity of the product.

@@ -69,6 +69,7 @@ public class ProductService(ProductDbContext context, ILogger<ProductService> lo
                 Name = productDto.Name,
                 Description = productDto.Description,
                 Price = productDto.Price,
+                DepositPerUnit = productDto.DepositPerUnit,
                 Stock = productDto.Stock,
                 CategoryId = productDto.CategoryId,
                 RegistrationDate = DateTime.UtcNow
@@ -130,6 +131,7 @@ public class ProductService(ProductDbContext context, ILogger<ProductService> lo
             existingProduct.Name = productDto.Name;
             existingProduct.Description = productDto.Description;
             existingProduct.Price = productDto.Price;
+            existingProduct.DepositPerUnit = productDto.DepositPerUnit;
             existingProduct.Stock = productDto.Stock;
             existingProduct.CategoryId = productDto.CategoryId;
 
@@ -214,6 +216,7 @@ public class ProductService(ProductDbContext context, ILogger<ProductService> lo
             Name = product.Name,
             Description = product.Description,
             Price = product.Price,
+            DepositPerUnit = product.DepositPerUnit,
             Stock = product.Stock,
             CategoryId = product.CategoryId,
             RegistrationDate = product.RegistrationDate
