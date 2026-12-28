@@ -20,7 +20,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     {
         base.OnModelCreating(builder);
         
-        // Seed de roles
+        // IdentityRole creates a random ConcurrencyStamp. It must match the migration or EF sees a new model on every start.
         SeedRoles(builder);
     }
 
@@ -32,8 +32,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     private void SeedRoles(ModelBuilder builder)
     {
         builder.Entity<IdentityRole>().HasData(
-            new IdentityRole { Id = "1", Name = "Admin", NormalizedName = "ADMIN" },
-            new IdentityRole { Id = "2", Name = "User", NormalizedName = "USER" }
+            new IdentityRole { Id = "1", Name = "Admin", NormalizedName = "ADMIN", ConcurrencyStamp = null },
+            new IdentityRole { Id = "2", Name = "User", NormalizedName = "USER", ConcurrencyStamp = null }
         );
     }
 }
