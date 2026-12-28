@@ -1,68 +1,53 @@
-# 🛒 E-Commerce Web App
+# Neotoma
 
-Proyecto full stack basado en **Clean Architecture** con **ASP.NET Core**, **SQL Server**, **TailwindCSS**, **TypeScript** y **Docker**.  
-Diseñado para ser escalable, mantenible y de alto rendimiento, ideal para entornos de producción modernos.
+[![CI](https://github.com/miguelacaceresrios/-E-Commerce-Web-App/actions/workflows/ci.yml/badge.svg)](https://github.com/miguelacaceresrios/-E-Commerce-Web-App/actions/workflows/ci.yml)
 
----
+API de catálogo y usuarios en C#, base de un sistema de alquiler de equipos: herramienta, trajes, sonido o lo que un negocio preste y espere de vuelta.
 
-## 🚀 Tecnologías principales
+> *Neotoma* es la rata cambalachera: se lleva una cosa y deja otra en su lugar.
 
-| Área | Tecnología |
-|------|-------------|
-| Backend | ASP.NET Core (.NET 8) |
-| Base de Datos | SQL Server 2022 |
-| ORM | Entity Framework Core |
-| Frontend | HTML + TailwindCSS + TypeScript |
-| Contenedores | Docker / Docker Compose |
-| API | JSON REST |
-| Autenticación | JWT + ASP.NET Identity |
-| Testing | xUnit + Moq |
-| Documentación | Swagger (OpenAPI) |
+**Stack:** .NET 10 · ASP.NET Core Identity con JWT · EF Core 10 · SQL Server 2022 · Docker Compose.
 
----
+## Estado
 
-## 🧩 Arquitectura
+Funcionan el catálogo, el registro, el inicio de sesión y la administración de usuarios. El alquiler (fechas, depósitos y devoluciones) y la web todavía no existen: son lo siguiente.
 
-El proyecto está estructurado bajo el patrón **Clean Architecture**, asegurando una separación clara entre capas:
+## Levantarlo
 
-- **Domain** → Entidades de negocio puras, sin dependencias externas.  
-- **Application** → Casos de uso, lógica de negocio y validaciones.  
-- **Infrastructure** → Acceso a datos, repositorios, servicios externos (EF Core, SQL Server).  
-- **API** → Endpoints REST, controladores, autenticación y configuración.  
-- **Frontend** → Interfaz visual (HTML + Tailwind + TS) que consume la API vía JSON.  
+```bash
+cp .env.example .env     # define las claves; el archivo explica cada una
+docker compose up -d --build
+curl http://localhost:5019/health
+```
 
-Esta estructura permite escalar el proyecto, mejorar mantenibilidad y realizar testing independiente por capa.
+La primera vez crea la base y el administrador con `ADMIN_EMAIL` y `ADMIN_PASSWORD`. No hay claves por defecto: si falta una, no arranca.
 
----
+## Qué hace
 
-## ⚙️ Funcionalidades principales
+| Quién | Puede |
+| --- | --- |
+| Cualquiera | Ver el catálogo (`GET /api/product`), registrarse y entrar (`/api/auth`) |
+| Administrador | Crear, cambiar y borrar productos |
+| Administrador | Gestionar usuarios: roles, bloqueos y claves (`/api/usermanagement`) |
 
-- 🔐 Registro e inicio de sesión con JWT  
-- 👤 Gestión de usuarios y roles (cliente / admin)  
-- 🛍️ CRUD de productos  
-- 📦 Carrito y órdenes de compra  
-- 💾 Persistencia en SQL Server mediante EF Core  
-- 📜 Documentación automática con Swagger  
-- 🧱 Despliegue mediante Docker Compose (backend + DB + frontend)
+Cinco claves equivocadas bloquean la cuenta diez minutos.
 
----
+## Pruebas
 
-## 🧠 Flujo general
+```bash
+dotnet test Neotoma.slnx     # servicios
 
-1. El **frontend (HTML + TS)** consume la **API .NET Core** mediante `fetch()` o Axios.  
-2. La **API** procesa las peticiones, valida datos y accede a la base de datos vía **EF Core**.  
-3. La **base de datos SQL Server** almacena los datos de usuarios, productos y pedidos.  
-4. Todo el entorno corre aislado en **contenedores Docker**.  
+# La API completa contra SQL Server, con el sistema levantado
+set -a; . ./.env; set +a
+tests/smoke.sh
+```
 
----
+El CI corre las dos en cada push. La segunda existe porque las pruebas con la base en memoria pasaban y aun así el programa no arrancaba: EF veía un modelo distinto cada vez, y eso solo se nota al aplicar las migraciones.
 
-## 🔐 Autenticación y seguridad
+## Historia
 
-- Sistema de autenticación con **JWT (JSON Web Tokens)**.  
-- Roles y permisos manejados por **ASP.NET Identity**.  
-- CORS configurado para permitir únicamente dominios autorizados del frontend.  
-- Validaciones de entrada con **DataAnnotations** o **FluentValidation**.  
-- Claves sensibles gestionadas por variables de entorno (`.env`) o **User Secrets**.  
+Empezó como Celestilo, una tienda en línea hecha para un cliente. Con aportes de [0CrazyLove](https://github.com/0CrazyLove).
 
----
+## Licencia
 
+[MIT](LICENSE) © 2025 Miguel Ángel Cáceres Ríos
